@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Yeni Yılım Sensin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Çiçeğe dokun yazısı */
+.hint {
+    position: absolute;
+    right: 35px;
+    bottom: 50px;
+    font-size: 18px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 1px;
+    animation: hintGlow 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes hintGlow {
+    0% {
+        opacity: 0.4;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-5px);
+    }
+    100% {
+        opacity: 0.4;
+        transform: translateY(0);
+    }
+}
+
+body {
+    background: radial-gradient(circle at bottom, #020111, #000);
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Pacifico', cursive;
+    color: white;
+}
+
+/* Yıldızlar */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+.stars::after {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(1px 1px at 100px 150px, white, transparent),
+        radial-gradient(2px 2px at 300px 200px, white, transparent),
+        radial-gradient(1px 1px at 400px 80px, white, transparent),
+        radial-gradient(2px 2px at 500px 300px, white, transparent);
+    animation: starsMove 60s linear infinite;
+}
+
+@keyframes starsMove {
+    to { transform: translateY(-500px); }
+}
+
+/* Kalp */
+.heart-container {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.4);
+    width: 260px;
+    height: 240px;
+    opacity: 0;
+    animation: heartAppear 2.5s ease forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes heartAppear {
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+svg {
+    width: 100%;
+    height: 100%;
+}
+
+.heart-path {
+    fill: none;
+    stroke: white;
+    stroke-width: 4;
+    filter: drop-shadow(0 0 10px white)
+            drop-shadow(0 0 20px white);
+}
+
+.light-snake {
+    fill: none;
+    stroke: white;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 30 180;
+    animation: snakeMove 2.5s linear infinite;
+    filter: drop-shadow(0 0 15px white)
+            drop-shadow(0 0 30px white);
+}
+
+@keyframes snakeMove {
+    to { stroke-dashoffset: -210; }
+}
+
+/* Beyaz Lale */
+.tulip {
+    position: absolute;
+    right: 40px;
+    bottom: 90px;
+    width: 70px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.tulip:hover {
+    transform: scale(1.2);
+}
+
+.tulip svg {
+    filter: drop-shadow(0 0 10px white)
+            drop-shadow(0 0 20px white);
+}
+
+/* Not */
+.note {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    background: rgba(255,255,255,0.95);
+    color: black;
+    padding: 30px 40px;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 28px;
+}
+
+.note.show {
+    animation: noteOpen 1s forwards;
+}
+
+@keyframes noteOpen {
+    to { transform: translateX(-50%) scale(1); }
+}
+
+/* Kar */
+.snowflake {
+    position: fixed;
+    top: 20px;
+    color: white;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="heart-container">
+<svg viewBox="0 0 512 512">
+    <path class="heart-path"
+        d="M256 464s-144-96-192-176
+           C16 192 48 96 128 96
+           c48 0 80 32 128 80
+           c48-48 80-80 128-80
+           c80 0 112 96 64 192
+           c-48 80-192 176-192 176z"/>
+
+    <path class="light-snake"
+        d="M256 464s-144-96-192-176
+           C16 192 48 96 128 96
+           c48 0 80 32 128 80
+           c48-48 80-80 128-80
+           c80 0 112 96 64 192
+           c-48 80-192 176-192 176z"/>
+</svg>
+</div>
+
+<!-- Beyaz lale SVG -->
+<div class="tulip" onclick="openNote()">
+<div class="hint">çiçeğe dokun</div>
+<svg viewBox="0 0 64 64">
+    <path fill="white"
+    d="M32 2c6 10 16 14 16 24
+       0 8-6 14-16 20
+       -10-6-16-12-16-20
+       0-10 10-14 16-24z"/>
+    <rect x="30" y="40" width="4" height="22" fill="white"/>
+</svg>
+</div>
+
+<div class="note" id="note">
+    herkes yeni yıla<br>
+    sen benim yıllarıma ❤️
+</div>
+
+<script>
+function openNote() {
+    document.getElementById("note").classList.add("show");
+}
+
+/* Kar */
+for (let i = 0; i < 45; i++) {
+    let snow = document.createElement("div");
+    snow.className = "snowflake";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.animationDuration = 5 + Math.random() * 6 + "s";
+    snow.style.fontSize = 10 + Math.random() * 18 + "px";
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
